@@ -1,6 +1,6 @@
-# QA Report: ML and AI Track
+# QA Report: ML Ticket Helper
 
-Made by Abdimajid. Ungraded practice. Author and tester: Abdimajid.
+Made by Abdimajid. Author and tester: Abdimajid.
 
 | # | Test | Command | Expected | Result |
 |---|------|---------|----------|--------|
@@ -19,4 +19,4 @@ Made by Abdimajid. Ungraded practice. Author and tester: Abdimajid.
 
 ## Individual Reflection
 
-_Write a few sentences after the sprint: what worked, what was hard, and what you would change._
+_Write a few sentences: what worked, what was hard, and what you would change._

@@ -1,6 +1,6 @@
-# ML and AI Track: Runbook
+# ML Ticket Helper: Runbook
 
-Made by Abdimajid. Ungraded practice.
+Made by Abdimajid.
 
 Run every command from the repo root on the Ubuntu VM.
 

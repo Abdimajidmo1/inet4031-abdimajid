@@ -1,8 +1,8 @@
 # Rebuild Gap Log
 
-Made by Abdimajid. Ungraded practice.
+Made by Abdimajid.
 
-Fill this in during the Week 13 rebuild on a fresh VirtualBox VM.
+Fill this in while rebuilding on a fresh VirtualBox VM.
 
 | # | Step | What failed or was missing | Fix (PR) | README updated? |
 |---|------|----------------------------|----------|-----------------|

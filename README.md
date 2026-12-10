@@ -1,12 +1,12 @@
-# INET 4031: Abdimajid
+# Abdimajid: Infrastructure Projects
 
 Made by Abdimajid.
 
-Weekly labs live in `week-3/` to `week-10/`. The capstone lives in `capstone/ml-ai/`.
+Weekly labs live in `week-3/` to `week-10/`. The ML ticket helper lives in `capstone/ml-ai/`.
 
-## How to run this: ML and AI capstone (Ubuntu VM)
+## How to run this: ML ticket helper (Ubuntu VM)
 
-This is ungraded practice. It is a small service that suggests a category and a severity for a ticket title.
+This is a small service that suggests a category and a severity for a ticket title.
 
 ```bash
 git clone https://github.com/Abdimajidmo1/inet4031-abdimajid.git

@@ -1,6 +1,6 @@
-# ML and AI Track: Architecture
+# ML Ticket Helper: Architecture
 
-Made by Abdimajid. Ungraded practice.
+Made by Abdimajid.
 
 ## What it does
 
