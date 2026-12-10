@@ -1,0 +1,17 @@
+{
+  "rows": 6000,
+  "category": {
+    "test_rows": 1200,
+    "model_accuracy": 0.965,
+    "model_macro_f1": 0.965,
+    "baseline_accuracy": 0.208,
+    "baseline_macro_f1": 0.069
+  },
+  "severity": {
+    "test_rows": 1200,
+    "model_accuracy": 0.966,
+    "model_macro_f1": 0.962,
+    "baseline_accuracy": 0.533,
+    "baseline_macro_f1": 0.232
+  }
+}

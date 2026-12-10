@@ -1,0 +1,65 @@
+name: ML and AI capstone
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  model:
+    name: generate, train, build and test
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: capstone/ml-ai
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Create the virtualenv
+        run: |
+          python3 -m venv ~/ml-ai-venv
+          ~/ml-ai-venv/bin/pip install --no-cache-dir -r requirements.txt
+
+      - name: Dataset reproduces from the seed
+        run: |
+          before="$(sha256sum data/incidents.csv | cut -d' ' -f1)"
+          ~/ml-ai-venv/bin/python generate.py
+          after="$(sha256sum data/incidents.csv | cut -d' ' -f1)"
+          echo "committed $before"
+          echo "generated $after"
+          test "$before" = "$after"
+
+      - name: Train and check severity accuracy
+        run: ~/ml-ai-venv/bin/python train.py
+
+      - name: Build the image
+        run: docker build -t ml-ai-infer:ci service
+
+      - name: Image is under 600 MB
+        run: |
+          docker image ls ml-ai-infer:ci
+          size="$(docker image inspect ml-ai-infer:ci --format '{{.Size}}')"
+          test "$size" -lt 600000000
+
+      - name: Service answers with a 256Mi memory limit
+        run: |
+          docker run -d --name infer --memory 256m -p 5001:5001 ml-ai-infer:ci
+          for i in $(seq 1 30); do curl -sf localhost:5001/health && break; sleep 1; done
+          curl -s -X POST localhost:5001/predict -H 'Content-Type: application/json' \
+            -d '{"title":"Label printer jammed at every depot"}' | tee reply.json
+          jq -e '.category and .severity and .confidence and .advisory == true' reply.json
+          code="$(curl -s -o /dev/null -w '%{http_code}' -X POST localhost:5001/predict -H 'Content-Type: application/json' -d '{}')"
+          test "$code" = "400"
+          for i in 1 2 3 4 5; do
+            curl -s -o /dev/null -w '%{time_total}\n' -X POST localhost:5001/predict \
+              -H 'Content-Type: application/json' -d '{"title":"wifi is down at Depot 3"}'
+          done | tee timing.txt
+          awk '$1 >= 0.5 { exit 1 }' timing.txt
+          docker rm -f infer
