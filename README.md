@@ -26,7 +26,7 @@ cd ../..
 ./capstone/ml-ai/scripts/evidence.sh
 ```
 
-The full steps are in [`capstone/ml-ai/RUNBOOK.md`](capstone/ml-ai/RUNBOOK.md), and the design is in [`capstone/ml-ai/ARCHITECTURE.md`](capstone/ml-ai/ARCHITECTURE.md).
+The full steps are in [`capstone/ml-ai/RUNBOOK.md`](capstone/ml-ai/RUNBOOK.md), the design is in [`capstone/ml-ai/ARCHITECTURE.md`](capstone/ml-ai/ARCHITECTURE.md), and the demo recording plan is in [`capstone/ml-ai/DEMO.md`](capstone/ml-ai/DEMO.md).
 
 GitHub Actions (`.github/workflows/ml-ai.yml`) checks these things on every push:
 

@@ -4,6 +4,18 @@ Made by Abdimajid.
 
 Run every command from the repo root on the Ubuntu VM.
 
+## 0. Build a fresh VM (on the Mac)
+
+In Terminal on the Mac, with VirtualBox installed:
+
+```bash
+bash capstone/ml-ai/vm/make-vm.sh
+```
+
+It downloads Ubuntu 26.04 (arm64), asks for the password for the `abdimajid716` user, and starts `inet4031-vm2`. On first boot, cloud-init installs Docker, k3s, Helm, OpenTofu and gh, and clones this repo into `~/inet4031-abdimajid`. Setup is done when `~/SETUP-DONE` exists. SSH in with `ssh -p 2222 abdimajid716@127.0.0.1`, then run `gh auth login` and continue with step 1.
+
+The web app and database (Weeks 4–7) need to be running too, because the timing test runs from the web pod. On a fresh VM, follow "Rebuild on a fresh VM" in `week-7/README.md` first.
+
 ## 1. One-time setup
 
 ```bash
