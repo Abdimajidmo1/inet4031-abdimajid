@@ -1,0 +1,33 @@
+#cloud-config
+# Made by Abdimajid. Sets up a fresh capstone VM on its first boot.
+# make-vm.sh replaces PASSWORD_HASH with the hash of the password you type.
+hostname: inet4031-vm2
+users:
+  - name: abdimajid716
+    groups: [sudo, docker]
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    lock_passwd: false
+    passwd: "PASSWORD_HASH"
+    ssh_import_id: [gh:Abdimajidmo1]
+ssh_pwauth: true
+package_update: true
+packages:
+  - git
+  - curl
+  - jq
+  - python3
+  - python3-venv
+  - docker.io
+  - gh
+  - cron
+runcmd:
+  - curl -sfL https://get.k3s.io | sh -s - --write-kubeconfig-mode 644
+  - curl -fsSL https://raw.githubusercontent.com/helm/helm/main/scripts/get-helm-3 | bash
+  - curl --proto '=https' --tlsv1.2 -fsSL https://get.opentofu.org/install-opentofu.sh -o /tmp/install-opentofu.sh
+  - sh /tmp/install-opentofu.sh --install-method deb
+  - mkdir -p /home/abdimajid716/.kube
+  - cp /etc/rancher/k3s/k3s.yaml /home/abdimajid716/.kube/config
+  - sudo -u abdimajid716 git clone https://github.com/Abdimajidmo1/inet4031-abdimajid.git /home/abdimajid716/inet4031-abdimajid
+  - chown -R abdimajid716:abdimajid716 /home/abdimajid716
+  - touch /home/abdimajid716/SETUP-DONE
