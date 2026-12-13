@@ -2,28 +2,34 @@
 # Made by Abdimajid. Builds a fresh Ubuntu 26.04 VM in VirtualBox on an Apple
 # Silicon Mac for the ML ticket helper rebuild. Run it in Terminal on the Mac:
 #   bash make-vm.sh
-# Needs: VirtualBox, Homebrew. Installs qemu (for qemu-img) if it is missing.
+# Needs: VirtualBox. Nothing else to install.
 set -eu
 
 VM=inet4031-vm2
 DIR="$HOME/VirtualBox VMs/$VM-files"
-IMG_URL="https://cloud-images.ubuntu.com/releases/26.04/release/ubuntu-26.04-server-cloudimg-arm64.img"
+IMG_URL="https://cloud-images.ubuntu.com/releases/26.04/release/ubuntu-26.04-server-cloudimg-arm64.tar.gz"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 
 if VBoxManage showvminfo "$VM" >/dev/null 2>&1; then
   echo "A VM named $VM already exists. Delete it in VirtualBox first, or change VM= at the top."
   exit 1
 fi
-command -v qemu-img >/dev/null || brew install qemu
 mkdir -p "$DIR/seed"
 cd "$DIR"
 
 echo "Downloading the Ubuntu cloud image..."
-curl -fL -o cloud.img "$IMG_URL"
-qemu-img convert -O raw cloud.img disk.raw
+curl -fL -o cloud.tar.gz "$IMG_URL"
+mkdir -p unpack
+tar -xzf cloud.tar.gz -C unpack
+RAW="$(find unpack -name '*.img' | head -1)"
+[ -n "$RAW" ] || { echo "No .img file inside the download."; exit 1; }
 rm -f disk.vdi
-VBoxManage convertfromraw disk.raw disk.vdi --format VDI
-rm -f disk.raw cloud.img
+if [ "$(head -c 3 "$RAW")" = "QFI" ]; then
+  VBoxManage clonemedium disk "$RAW" disk.vdi --format VDI
+else
+  VBoxManage convertfromraw "$RAW" disk.vdi --format VDI
+fi
+rm -rf unpack cloud.tar.gz
 VBoxManage modifymedium disk disk.vdi --resize 30720
 
 echo
