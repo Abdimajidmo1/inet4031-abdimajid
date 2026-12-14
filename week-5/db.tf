@@ -62,6 +62,13 @@ resource "kubernetes_deployment_v1" "db" {
             }
           }
 
+          # A subfolder Postgres creates itself, so it owns it even on a fresh volume
+          # that k3s created as root.
+          env {
+            name  = "PGDATA"
+            value = "/var/lib/postgresql/data/pgdata"
+          }
+
           env {
             name = "POSTGRES_PASSWORD"
 
