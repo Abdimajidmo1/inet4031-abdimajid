@@ -10,6 +10,12 @@ REPO="$HOME/inet4031-abdimajid"
 step() { echo; echo "===== $(date '+%H:%M:%S') $* ====="; }
 trap 'echo; echo "!!!!! FAILED during the step above. Send Claude the last 30 lines of ~/run-all.log."' ERR
 
+# The ML Dockerfile uses COPY --chmod, which needs BuildKit (the buildx plugin).
+if ! docker buildx version >/dev/null 2>&1 && ! sudo docker buildx version >/dev/null 2>&1; then
+  sudo apt-get install -y docker-buildx
+fi
+export DOCKER_BUILDKIT=1
+
 # Docker may need sudo until the docker group takes effect for this login.
 if ! docker info >/dev/null 2>&1; then
   docker() { sudo docker "$@"; }
